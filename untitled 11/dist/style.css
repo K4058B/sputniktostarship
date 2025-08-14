@@ -1,0 +1,185 @@
+/* ===== Moodboard Farben ===== */
+:root{
+  --bg:#0A0C18;
+  --ink:#ffffff;
+  --muted:#C2E5FF;
+  --brand:#432E7E;
+  --hot1:#B14797;
+  --hot2:#DD5996;
+  --warm:#FF968D;
+  --cool:#C2E5FF;
+  --vio:#A482EE;
+
+  --panel:#10162b;
+  --line:#1b2643;
+  --glass:rgba(16,22,43,.55);
+  --glow:0 30px 120px rgba(164,130,238,.22);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:var(--ink);
+  background:
+    radial-gradient(1600px 1200px at 50% -20%, #1a1246 0%, #0f1330 55%, var(--bg) 100%) fixed,
+    linear-gradient(180deg,var(--bg),#070a13);
+  overflow-x:hidden;
+}
+
+/* Preloader */
+#preloader{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#080a18,#0a0c18);z-index:9999;transition:opacity .6s ease}
+.spinner{width:52px;height:52px;border-radius:50%;border:3px solid #2a2f55;border-top-color:var(--vio);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Hero ===== */
+.hero{position:relative;height:100vh;display:grid;place-items:center;text-align:center}
+#starfield{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;z-index:1;padding-inline:16px}
+.title{
+  font-size:clamp(3rem,7vw,6.4rem);font-weight:900;letter-spacing:.3px;opacity:0;
+  background:linear-gradient(180deg,#fff,#C2E5FF);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 0 rgba(196,154,255,0);transition:opacity 1.1s ease, text-shadow 1.8s ease;
+}
+body.show-title .title{opacity:1;text-shadow:0 0 40px rgba(164,130,238,.35)}
+.subtitle{
+  margin-top:4px; font-size:clamp(1.2rem,2.6vw,1.6rem);
+  opacity:0;color:var(--cool); transition:opacity 1s ease .5s
+}
+body.show-title .subtitle{opacity:.95}
+.cta{
+  display:inline-block;margin-top:24px;background:linear-gradient(90deg,var(--vio),var(--warm));
+  color:#061018;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:800;letter-spacing:.3px;
+  box-shadow:0 12px 60px rgba(255,150,141,.24);
+  transform:translateY(6px);opacity:0;transition:transform .25s ease,box-shadow .25s ease,opacity .6s ease 3s;
+}
+body.show-title .cta{opacity:1;transform:translateY(0)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 24px 90px rgba(255,150,141,.32)}
+
+/* ===== Sections generic ===== */
+.section{padding:90px 20px;max-width:1200px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:28px}
+.h2{font-size:clamp(1.6rem,3.6vw,2.6rem);margin:0}
+.lead{color:var(--cool);max-width:64ch;margin:8px auto 0}
+
+/* ===== Timeline ===== */
+.timeline{max-width:900px; padding-bottom:120px;}
+.snake-stage{position:relative;width:100%}
+.snake-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#astronaut{position:absolute;transform-origin:center;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.timeline-container{position:relative;padding:36px 0}
+
+.t-item{position:relative;margin:32px auto;width:min(720px,96%);perspective:1000px;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.t-item.t-in{opacity:1;transform:translateY(0)}
+.t-card{position:relative;border-radius:16px;border:1px solid #2b315c;box-shadow:0 12px 40px rgba(0,0,0,.35);background:linear-gradient(180deg,var(--glass),rgba(16,23,43,.3));overflow:hidden}
+.t-inner{position:relative;min-height:150px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.t-item:hover .t-inner{transform:rotateY(180deg)}
+.t-inner.flipped{transform:rotateY(180deg)}
+.t-face{position:absolute;inset:0;padding:18px 20px;display:flex;flex-direction:column;gap:6px;backface-visibility:hidden}
+.t-front h3{margin:0 0 6px;font-size:1.2rem;color:#C2E5FF}
+.t-year{color:#FF968D;font-weight:800}
+.t-desc{color:#e8efff;margin:0}
+.t-back{transform:rotateY(180deg);background:linear-gradient(180deg,rgba(180,71,151,.15),rgba(67,46,126,.15))}
+.t-back p{margin:0;color:#e8d7ff}
+
+/* ===== Earth Section ===== */
+#earth{ margin-top:36px; } /* kleine Lücke unter der Timeline */
+
+.earth-section{max-width:none;padding:0}
+.earth-scroller{max-width:1100px;margin:0 auto}
+
+/* 👉 NEU: Eine gemeinsame sticky-Box für Titel/Buttons + Erde */
+.earth-sticky-wrapper{
+  position:sticky;
+  top:18vh;              /* gemeinsam etwas tiefer im Viewport; bei Bedarf 16–22vh anpassen */
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Header-Box (Design wie gehabt) */
+.transparent-head{
+  background:transparent; backdrop-filter:none; box-shadow:none; border:none;
+  padding-top:24px; padding-bottom:14px; margin-bottom:12px;
+}
+.controls{display:flex;gap:14px;justify-content:center;margin:12px auto 0}
+.btn{background:#141a36;color:#fff;border:1px solid #2b315c;padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn[aria-pressed="true"]{background:linear-gradient(90deg,var(--hot1),var(--hot2));color:#081018}
+
+/* Erde */
+.earth-wrap{position:relative;display:grid;place-items:center; margin-top:8px;}
+.earth-svg{width:min(460px,62vw);height:auto;display:block;filter:drop-shadow(0 50px 120px rgba(0,0,0,.55));border-radius:50%}
+.earth-orbits{position:absolute;width:min(460px,62vw);aspect-ratio:1/1;pointer-events:none}
+.earth-stats{text-align:center;color:var(--cool);margin-top:10px}
+.stat-label{font-weight:700;letter-spacing:.2px}
+.stat-range{font-size:1.15rem;margin-top:4px}
+
+/* Scrollraum, damit die sticky-Box lange sichtbar bleibt */
+.earth-spacer{height:180vh}
+
+/* ===== Chart (Raketen) ===== */
+.chart-wrap{
+  max-width:1100px;margin:40px auto 0;padding:18px;
+  border:1px solid #2b315c;border-radius:18px;
+  background:linear-gradient(180deg,rgba(16,23,43,.68),rgba(16,23,43,.35));
+  box-shadow:0 16px 60px rgba(0,0,0,.35)
+}
+.chart{width:100%;height:380px;position:relative;cursor:pointer}
+.chart svg{width:100%;height:100%;display:block}
+.chart .axis line, .chart .axis path{stroke:#2a375f}
+.chart .axis text{fill:#C2E5FF;font-size:12px}
+.chart .series-total{fill:none;stroke:#DD5996;stroke-width:3.2;opacity:0}
+.chart .series-active{fill:none;stroke:#FF968D;stroke-width:3.2;opacity:0}
+.chart .rocket{filter:drop-shadow(0 6px 16px rgba(0,0,0,.6))}
+.chart .smoke circle{fill:#C2E5FF;opacity:.55;filter:blur(1px)}
+.chart .tooltip{
+  position:absolute;pointer-events:none;background:rgba(12,16,32,.95);
+  color:#fff;border:1px solid #2b315c;padding:8px 10px;font-size:.92rem;border-radius:10px;
+  transform:translate(-50%,-120%);display:none;white-space:nowrap
+}
+
+/* ===== Budgets ===== */
+.budgets-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;
+  max-width:1100px;margin:0 auto
+}
+.country-list{
+  list-style:none;margin:0;padding:0;border:1px solid #2b315c;border-radius:16px;
+  overflow:hidden;background:linear-gradient(180deg,rgba(16,23,43,.55),rgba(16,23,43,.3))
+}
+.country-list li{
+  display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #2b315c;
+  cursor:pointer;transition:background .15s ease
+}
+.country-list li:last-child{border-bottom:none}
+.country-list li:hover{background:#131d39}
+.country-name{color:#fff}
+.country-value{color:var(--cool);font-variant-numeric:tabular-nums}
+.planet-stage{
+  position:relative;height:340px;display:grid;place-items:center;
+  background:radial-gradient(520px 340px at 50% 50%,rgba(164,130,238,.10),transparent 72%);
+  border-radius:22px;border:1px solid #2b315c;overflow:hidden;box-shadow:var(--glow)
+}
+#planet{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#budget-tooltip{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+  display:none;background:rgba(8,12,25,.95);border:1px solid #2b315c;
+  padding:8px 12px;border-radius:10px;font-size:.92rem;color:#fff
+}
+
+/* ===== Footer ===== */
+.footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid #18274a;background:rgba(10,15,26,.5)}
+
+/* ===== Responsive ===== */
+@media (max-width:1080px){
+  .chart{height:340px}
+}
+@media (max-width:900px){
+  .earth-sticky-wrapper{ top:16vh; }
+  .earth-spacer{ height:160vh; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
